@@ -20,6 +20,7 @@ const InputField: React.FC<InputFieldProps> = ({
       <div style={{ fontSize: "14px", marginBottom: "10px" }}>{label}</div>
       <div>
         <input
+          data-testid="input-field"
           type={type}
           value={value}
           onChange={onChange}
