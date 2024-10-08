@@ -89,7 +89,7 @@ pipeline{
             }//when
                 steps{
                     slack_send("Building for development branch.") 
-                    sh 'npm run build:stage'
+                    sh 'npm run build:staging'
                     slack_send("Uploading *development* build to S3.")
                     withAWS(credentials: 'aws-key', region: "${stage_bucket_region}") {  
                     sh "aws s3 sync ${build_directory} s3://${stage_bucket_name}  --delete --exclude '*.svg' --exclude '*.jpg' --exclude '*.chunk.*' --exclude '*main.*.*' --cache-control 'public,max-age=86400'"
