@@ -34,7 +34,7 @@
     "start:production": "env-cmd -f .env.production npm start",
     "build:development": "env-cmd -f .env.development npm run-script build",
     "build:staging": "env-cmd -f .env.staging npm run-script build",
-    "build:production": "env-cmd -f .env.production npm run-script build",
+    "build:production": "env-cmd -f .env.production npm run-script build"
   },
   "eslintConfig": {
     "extends": [
