@@ -71,7 +71,7 @@ pipeline{
                     slack_send("Building for development branch.") 
                     sh 'npm run build:development'
                     slack_send("Uploading *development* build to S3.")
-                    withAWS(credentials: 'aws-key', region: "${dev_bucket_region}") {  
+                    withAWS(credentials: 'AWS-NON-PROD-KEY-FE', region: "${dev_bucket_region}") {  
                     sh "aws s3 sync ${build_directory} s3://${dev_bucket_name}  --delete --exclude '*.svg' --exclude '*.jpg' --exclude '*.chunk.*' --exclude '*main.*.*' --cache-control 'public,max-age=86400'"
                     sh "aws s3 sync ${build_directory} s3://${dev_bucket_name}  --delete --exclude '*' --include '*.jpg' --content-type 'image/jpeg' --cache-control 'public,max-age=86400'"
                     sh "aws s3 sync ${build_directory} s3://${dev_bucket_name}  --delete --exclude '*' --include '*.svg' --content-type 'image/svg+xml' --cache-control 'public,max-age=86400'"
@@ -91,7 +91,7 @@ pipeline{
                     slack_send("Building for development branch.") 
                     sh 'npm run build:staging'
                     slack_send("Uploading *development* build to S3.")
-                    withAWS(credentials: 'aws-key', region: "${stage_bucket_region}") {  
+                    withAWS(credentials: 'AWS-NON-PROD-KEY-FE', region: "${stage_bucket_region}") {  
                     sh "aws s3 sync ${build_directory} s3://${stage_bucket_name}  --delete --exclude '*.svg' --exclude '*.jpg' --exclude '*.chunk.*' --exclude '*main.*.*' --cache-control 'public,max-age=86400'"
                     sh "aws s3 sync ${build_directory} s3://${stage_bucket_name}  --delete --exclude '*' --include '*.jpg' --content-type 'image/jpeg' --cache-control 'public,max-age=86400'"
                     sh "aws s3 sync ${build_directory} s3://${stage_bucket_name}  --delete --exclude '*' --include '*.svg' --content-type 'image/svg+xml' --cache-control 'public,max-age=86400'"
@@ -111,7 +111,7 @@ pipeline{
                     slack_send("Building for Production branch.") 
                     sh 'npm run build:production'
                     slack_send("Uploading *Production* build to S3.")
-                    withAWS(credentials: 'aws-FE-key', region: "${prod_bucket_region}") {
+                    withAWS(credentials: 'AWS-PROD-KEY-FE', region: "${prod_bucket_region}") {
                     sh "aws s3 sync ${build_directory} s3://${prod_bucket_name}  --delete --exclude '*.svg' --exclude '*.jpg' --exclude '*.chunk.*' --exclude '*main.*.*' --cache-control 'public,max-age=86400'"
                     sh "aws s3 sync ${build_directory} s3://${prod_bucket_name}  --delete --exclude '*' --include '*.jpg' --content-type 'image/jpeg' --cache-control 'public,max-age=86400'"
                     sh "aws s3 sync ${build_directory} s3://${prod_bucket_name}  --delete --exclude '*' --include '*.svg' --content-type 'image/svg+xml' --cache-control 'public,max-age=86400'"
