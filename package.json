@@ -13,8 +13,8 @@
     "format:check": "prettier --check .",
     "prettier:fix": "prettier --write .",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "release": "standard-version"
-
+    "release": "standard-version",
+    "commit": "cz"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -31,6 +31,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "commitizen": "^4.3.1",
     "cz-conventional-changelog": "^3.3.0",
+    "cz-customizable": "^7.5.1",
     "eslint": "^9.27.0",
     "eslint-config-prettier": "^10.1.5",
     "eslint-plugin-prettier": "^5.4.0",
@@ -63,7 +64,10 @@
   },
   "config": {
     "commitizen": {
-      "path": "./node_modules/cz-conventional-changelog"
+      "path": "./node_modules/cz-customizable"
+    },
+    "cz-customizable": {
+      "config": ".cz.config.cjs"
     }
   }
 }
